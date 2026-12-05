@@ -1,0 +1,63 @@
+{
+  "name": "veribulk",
+  "version": "0.1.0",
+  "description": "Node.js and TypeScript SDK and CLI for the VeriBulk email verification API: single checks, bulk list cleaning, catch-all detection and signed webhooks",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "veribulk": "dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && prettier --check .",
+    "test": "npm run build && node --test tests/*.test.js",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "veribulk",
+    "email-verification",
+    "email-validation",
+    "email-verifier",
+    "bulk-email-verification",
+    "catch-all",
+    "email-list-cleaning",
+    "disposable-email",
+    "sdk",
+    "cli",
+    "typescript"
+  ],
+  "author": "VeriBulk <support@veribulk.com>",
+  "license": "MIT",
+  "homepage": "https://veribulk.com/?utm_source=npm&utm_medium=sdk&utm_campaign=veribulk_node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blureshot/veribulk-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blureshot/veribulk-node/issues",
+    "email": "support@veribulk.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "prettier": "^3.8.0",
+    "typescript": "^5.9.0"
+  }
+}
